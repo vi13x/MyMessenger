@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Регистрация — MyMessenger</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: #0d0d0d;
+            font-family: Arial, sans-serif;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .container {
+            background: #151515;
+            padding: 40px;
+            width: 380px;
+            border-radius: 12px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.4);
+            text-align: center;
+        }
+
+        h1 {
+            margin-bottom: 25px;
+            font-size: 26px;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            background: #222;
+            border: 1px solid #333;
+            border-radius: 8px;
+            color: white;
+            font-size: 15px;
+        }
+
+        input:focus {
+            outline: none;
+            border: 1px solid #4a90ff;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 12px;
+            margin-top: 15px;
+            background: #2563eb;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            color: white;
+        }
+
+        .btn:hover {
+            background: #1d4ed8;
+        }
+
+        .link {
+            margin-top: 15px;
+            font-size: 14px;
+            color: #9ca3af;
+        }
+
+        .link a {
+            color: #4a90ff;
+            text-decoration: none;
+        }
+
+        .link a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>Регистрация</h1>
+
+    <input type="text" placeholder="Логин" id="username">
+    <input type="password" placeholder="Пароль" id="password">
+    <input type="password" placeholder="Повторите пароль" id="password2">
+
+    <button class="btn" onclick="register()">Создать аккаунт</button>
+
+    <div class="link">
+        <a href="login.html">Уже есть аккаунт?</a>
+    </div>
+</div>
+
+<script>
+    async function register() {
+        const username = document.getElementById("username").value;
+        const password = document.getElementById("password").value;
+        const password2 = document.getElementById("password2").value;
+
+        if (password !== password2) {
+            alert("Пароли не совпадают!");
+            return;
+        }
+
+        const response = await fetch("http://localhost:8080/register", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ username, password })
+        });
+
+        if (response.ok) {
+            alert("Регистрация успешна!");
+            window.location = "login.html";
+        } else {
+            const err = await response.text();
+            alert("Ошибка: " + err);
+        }
+    }
+</script>
+
+</body>
+</html>
