@@ -15,8 +15,9 @@ import (
 func main() {
 	cfg := config.Load()
 
-	db, err := database.Connect(cfg)
+	db, err := database.Connect(cfg) //iyg
 	if err != nil {
+
 		log.Fatal("DB connection error:", err)
 	}
 
@@ -28,6 +29,9 @@ func main() {
 
 	r.POST("/register", authHandler.Register)
 	r.POST("/login", authHandler.Login)
+	r.GET("/health", func(c *gin.Context) {
+		c.JSON(200, gin.H{"status": "ok"})
+	})
 
 	log.Println("Auth service running on port 8080")
 	r.Run(":8080")
