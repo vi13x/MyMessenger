@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MyMessenger - Чаты</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="messenger-container">
+        <!-- Sidebar with chats list -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>💬 MyMessenger</h2>
+                <button class="btn-icon" id="newChatBtn" title="Новый чат">
+                    <span>+</span>
+                </button>
+            </div>
+            
+            <div class="search-box">
+                <input 
+                    type="text" 
+                    id="searchInput" 
+                    placeholder="Поиск чатов..."
+                    autocomplete="off"
+                >
+            </div>
+            
+            <div class="chats-list" id="chatsList">
+                <div class="loading">Загрузка чатов...</div>
+            </div>
+            
+            <div class="sidebar-footer">
+                <button class="btn-logout" id="logoutBtn">Выйти</button>
+            </div>
+        </aside>
+        
+        <!-- Main chat area -->
+        <main class="chat-area">
+            <div class="chat-empty" id="emptyState">
+                <div class="empty-icon">💬</div>
+                <h3>Выберите чат для начала общения</h3>
+                <p>Или создайте новый чат</p>
+            </div>
+            
+            <div class="chat-active" id="activeChat" style="display: none;">
+                <div class="chat-header">
+                    <div class="chat-info">
+                        <h3 id="chatTitle">Чат</h3>
+                        <span id="chatMembers" class="chat-members"></span>
+                    </div>
+                    <div class="chat-actions">
+                        <button class="btn-icon" id="chatSettingsBtn" title="Настройки">⚙️</button>
+                    </div>
+                </div>
+                
+                <div class="messages-container" id="messagesContainer">
+                    <div class="messages-list" id="messagesList"></div>
+                </div>
+                
+                <div class="message-input-container">
+                    <form id="messageForm" class="message-form">
+                        <input 
+                            type="text" 
+                            id="messageInput" 
+                            placeholder="Напишите сообщение..."
+                            autocomplete="off"
+                            maxlength="1000"
+                        >
+                        <button type="submit" class="btn-send">Отправить</button>
+                    </form>
+                </div>
+            </div>
+        </main>
+        
+        <!-- New chat modal -->
+        <div class="modal" id="newChatModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>Новый чат</h3>
+                    <button class="modal-close" id="closeNewChatModal">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div class="tabs">
+                        <button class="tab-btn active" data-tab="private">Приватный чат</button>
+                        <button class="tab-btn" data-tab="group">Групповой чат</button>
+                    </div>
+                    
+                    <div id="privateTab" class="tab-content active">
+                        <div class="form-group">
+                            <label>Поиск пользователя</label>
+                            <input 
+                                type="text" 
+                                id="userSearchInput" 
+                                placeholder="Введите имя пользователя..."
+                                autocomplete="off"
+                            >
+                            <div id="userSearchResults" class="search-results"></div>
+                        </div>
+                    </div>
+                    
+                    <div id="groupTab" class="tab-content">
+                        <div class="form-group">
+                            <label>Название группы</label>
+                            <input 
+                                type="text" 
+                                id="groupNameInput" 
+                                placeholder="Введите название группы..."
+                                autocomplete="off"
+                            >
+                        </div>
+                        <div class="form-group">
+                            <label>Поиск участников</label>
+                            <input 
+                                type="text" 
+                                id="groupUserSearchInput" 
+                                placeholder="Введите имя пользователя..."
+                                autocomplete="off"
+                            >
+                            <div id="groupUserSearchResults" class="search-results"></div>
+                            <div id="selectedMembers" class="selected-members"></div>
+                        </div>
+                    </div>
+                    
+                    <button class="btn btn-primary" id="createChatBtn">Создать чат</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="/static/js/api.js"></script>
+    <script src="/static/js/auth.js"></script>
+    <script src="/static/js/messenger.js"></script>
+</body>
+</html>
+

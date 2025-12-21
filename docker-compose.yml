@@ -1,0 +1,47 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: messenger_postgres
+    environment:
+      POSTGRES_USER: messenger_user
+      POSTGRES_PASSWORD: messenger_pass
+      POSTGRES_DB: messenger_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql
+    networks:
+      - messenger_network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U messenger_user"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  auth:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: messenger_auth
+    environment:
+      DB_URL: postgres://messenger_user:messenger_pass@postgres:5432/messenger_db?sslmode=disable
+      JWT_KEY: your-secret-jwt-key-change-in-production
+    ports:
+      - "8080:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - messenger_network
+    restart: unless-stopped
+
+networks:
+  messenger_network:
+    driver: bridge
+
+volumes:
+  postgres_data:
+

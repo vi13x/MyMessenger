@@ -32,3 +32,24 @@ func (r *UserRepository) GetByUsername(username string) (*models.User, error) {
 
 	return user, err
 }
+
+func (r *UserRepository) GetByID(id int) (*models.User, error) {
+	row := r.db.QueryRow(
+		"SELECT id, username, password_hash FROM users WHERE id=$1",
+		id,
+	)
+
+	user := &models.User{}
+	err := row.Scan(&user.ID, &user.Username, &user.PasswordHash)
+
+	return user, err
+}
+
+func (r *UserRepository) GetUserProfile(id int) (*models.User, error) {
+	user, err := r.GetByID(id)
+	if err != nil {
+		return nil, err
+	}
+	user.PasswordHash = "" // Don't expose password hash
+	return user, nil
+}
