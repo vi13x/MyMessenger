@@ -1,0 +1,62 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: serial-com-service
+  namespace: messenger
+  labels:
+    app: serial-com-service
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: serial-com-service
+  template:
+    metadata:
+      labels:
+        app: serial-com-service
+    spec:
+      containers:
+      - name: serial-com-service
+        image: serial-com-service:latest
+        ports:
+        - containerPort: 8081
+          name: http
+        env:
+        - name: SERIAL_PORT
+          value: "COM1"
+        - name: BAUD_RATE
+          value: "9600"
+        - name: READ_TIMEOUT
+          value: "1000"
+        resources:
+          requests:
+            memory: "64Mi"
+            cpu: "50m"
+          limits:
+            memory: "128Mi"
+            cpu: "100m"
+        volumeDevices:
+        # Для работы с COM портами в Kubernetes может потребоваться
+        # использование hostPath или device plugin
+        - name: serial-device
+          devicePath: /dev/ttyUSB0
+        securityContext:
+          privileged: true
+        livenessProbe:
+          httpGet:
+            path: /health
+            port: 8081
+          initialDelaySeconds: 30
+          periodSeconds: 10
+        readinessProbe:
+          httpGet:
+            path: /health
+            port: 8081
+          initialDelaySeconds: 5
+          periodSeconds: 5
+      volumes:
+      - name: serial-device
+        hostPath:
+          path: /dev/ttyUSB0
+          type: CharDevice
+

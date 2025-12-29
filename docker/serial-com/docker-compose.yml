@@ -1,0 +1,28 @@
+version: '3.8'
+
+services:
+  serial-com-service:
+    build:
+      context: ../..
+      dockerfile: docker/serial-com/Dockerfile
+    container_name: serial_com_service
+    environment:
+      - SERIAL_PORT=COM1
+      - BAUD_RATE=9600
+      - READ_TIMEOUT=1000
+      - LOG_LEVEL=info
+    ports:
+      - "8081:8081"
+    devices:
+      # Для Linux/Mac - используйте /dev/ttyUSB0, /dev/ttyS0 и т.д.
+      # Для Windows в Docker Desktop - используйте named pipe или volume mount
+      - /dev/ttyUSB0:/dev/ttyUSB0
+    privileged: true
+    restart: unless-stopped
+    networks:
+      - messenger_network
+
+networks:
+  messenger_network:
+    external: true
+

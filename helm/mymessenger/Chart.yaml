@@ -1,0 +1,13 @@
+apiVersion: v2
+name: mymessenger
+description: A Helm chart for MyMessenger application
+type: application
+version: 0.1.0
+appVersion: "1.0.0"
+keywords:
+  - messenger
+  - chat
+  - go
+maintainers:
+  - name: DevOps Team
+

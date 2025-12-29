@@ -27,4 +27,3 @@ func Load() *Config {
 	return cfg
 }
 
-//соси хуй
